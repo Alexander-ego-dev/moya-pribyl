@@ -1,0 +1,54 @@
+html[data-theme=winter]{--bg:#141824;--surface:#202638;--text:#f2f3fc;--muted:#b1bad0;--line:#3a465e;--accent:#b4dcef;--on-accent:#152434;color-scheme:dark}
+html[data-theme=winter] body{background:radial-gradient(ellipse at 10% 0,#44314c66,transparent 55%),var(--bg)}
+html[data-theme=winter] .overview-card{background:radial-gradient(circle at 97% 3%,#d1efff26,transparent 35%),linear-gradient(130deg,#30273d,#202c40);border-color:#65768b;position:relative;overflow:hidden}
+html[data-theme=winter] .overview-card:after{content:'❄';position:absolute;right:18px;top:12px;font-size:70px;color:#c4e5f51a;pointer-events:none}
+html[data-theme=winter] .month-change{background:#b4dcef12;color:var(--accent);border-color:#b4dcef40}
+.profit-calendar{margin-top:20px}.calendar-hint{font-size:12px;margin:6px 0 16px}.winter-label{color:var(--accent);font-size:13px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}
+.calendar-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:60px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);padding:5px 1px;font-size:14px}
+.calendar-day small{font-size:10px;max-width:100%;overflow-wrap:anywhere}.calendar-day.positive{background:#29655233;border-color:#589984;color:var(--text)}.calendar-day.negative{background:#ad577133;border-color:#ba7189;color:var(--text)}.calendar-day.balanced{border-style:dashed}.calendar-day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10px;margin-top:12px;color:var(--muted)}.calendar-legend span:first-child{color:#72b69e}.calendar-legend span:nth-child(2){color:#d48fa5}
+.month-story{padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--surface);margin:18px 0}.month-story h2{margin-top:10px;font-size:21px}.story-profit{display:block;font-size:clamp(25px,8vw,40px);margin:18px 0 4px;overflow-wrap:anywhere}.story-details{display:grid;gap:10px;margin:20px 0}.story-details span{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.month-story>p{margin-bottom:14px}.month-story>small{display:block;font-size:11px;margin-top:12px}
+html[data-theme=winter] .month-story{background:linear-gradient(145deg,#30273d,#202c40)}
+@media(prefers-reduced-motion:reduce){.praise-notice{animation:none}}
+
+/* Snowy window edition. The landscape remains decorative and still. */
+html[data-theme=winter]{--bg:#d5dfe5;--surface:#f9fbffcc;--text:#302c42;--muted:#615e75;--line:#b3b8c866;--accent:#5d506f;--on-accent:#fff;color-scheme:light}
+html[data-theme=winter] body{background:#d5dfe5}
+html[data-theme=winter] body:before{content:'';position:fixed;inset:0;z-index:0;background:linear-gradient(#e9e9f131,#e0eaf033),url('../public/winter-landscape.svg') center/cover no-repeat;pointer-events:none}
+html[data-theme=winter] .app header{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid #fff8}
+html[data-theme=winter] .brand{letter-spacing:1.2px;font-size:15px}
+html[data-theme=winter] .tagline{font-size:11px;color:#625b72}
+html[data-theme=winter] header>.icon{background:#ffffff55;border-color:#fff9;backdrop-filter:blur(16px)}
+html[data-theme=winter] .overview-heading h1{font-size:28px;font-weight:500;letter-spacing:-.8px}
+html[data-theme=winter] .month-nav{background:#f9fbff80;border:1px solid #fffc;backdrop-filter:blur(18px);border-radius:18px}
+html[data-theme=winter] .overview-card,html[data-theme=winter] .profit-calendar,html[data-theme=winter] .month-story{background:linear-gradient(135deg,#fff9,#f7faff66);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid #ffffffe6;border-radius:26px;box-shadow:inset 0 1px #fff,0 16px 40px #36354d0c}
+html[data-theme=winter] .overview-card{padding:26px 23px}
+html[data-theme=winter] .overview-card:after{content:none}
+html[data-theme=winter] .hero .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#686277}
+html[data-theme=winter] .hero .amount{font-weight:500;letter-spacing:-2.5px;font-size:clamp(34px,11vw,56px);margin:18px 0 24px}
+html[data-theme=winter] .split{border-color:#9c9fb733}
+html[data-theme=winter] .goal{border-color:#9c9fb733;padding-top:18px}
+html[data-theme=winter] .goal h2{font-weight:500}
+html[data-theme=winter] .track{background:#72658020;height:6px}
+html[data-theme=winter] .track i{background:linear-gradient(90deg,#6e5d7b,#9b8ca7)}
+html[data-theme=winter] .actions button{border-radius:18px;min-height:54px}
+html[data-theme=winter] .primary{background:#51465f;color:#fff;box-shadow:0 6px 16px #51465f15}
+html[data-theme=winter] .secondary{background:#ffffff70;border:1px solid #fffc;backdrop-filter:blur(16px)}
+html[data-theme=winter] .today,html[data-theme=winter] .operation,html[data-theme=winter] .savings{background:#f9fbff80;border:1px solid #ffffffb3;backdrop-filter:blur(20px);border-radius:20px}
+html[data-theme=winter] .profit-calendar{margin-top:24px;padding:22px 14px}
+.profit-calendar .row h2{font-size:18px}
+html[data-theme=winter] .calendar-day{min-height:56px;border-radius:14px;background:#ffffff25;border-color:#fff4}
+html[data-theme=winter] .calendar-day.positive{background:#6e9a8740;border-color:#47715e40;color:#244b3e}
+html[data-theme=winter] .calendar-day.negative{background:#ad718d30;border-color:#98617e40;color:#784763}
+html[data-theme=winter] .calendar-day.no-records{background:#fff2;color:#767185;border-color:transparent}
+html[data-theme=winter] .calendar-legend span:first-child{color:#365d4d}
+html[data-theme=winter] .calendar-legend span:nth-child(2){color:#865571}
+html[data-theme=winter] nav{background:#f6f7fbcc;backdrop-filter:blur(24px);border-top:1px solid #fff}
+html[data-theme=winter] dialog{background:#eef1f7ed;backdrop-filter:blur(30px);box-shadow:0 -16px 70px #302c4220;border:1px solid #fff}
+html[data-theme=winter] .sheet-header{background:transparent}
+html[data-theme=winter] input,html[data-theme=winter] select,html[data-theme=winter] textarea{background:#ffffffa6}
+html[data-theme=winter] .notification{background:#eff3f9;border-color:#b9b0c7}
+
+html[data-theme=winter] .app{position:relative;z-index:1}
+html[data-theme=winter] .overview-card:after{content:'❄';position:absolute;top:15px;right:17px;font-size:23px;line-height:1;color:#fff;opacity:.65;pointer-events:none}
