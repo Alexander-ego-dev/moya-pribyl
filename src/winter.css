@@ -52,3 +52,5 @@ html[data-theme=winter] .notification{background:#eff3f9;border-color:#b9b0c7}
 
 html[data-theme=winter] .app{position:relative;z-index:1}
 html[data-theme=winter] .overview-card:after{content:'❄';position:absolute;top:15px;right:17px;font-size:23px;line-height:1;color:#fff;opacity:.65;pointer-events:none}
+html[data-theme=winter] .primary,html[data-theme=winter] .secondary{background:#17365b;color:#fff;border:1px solid #17365b;box-shadow:0 6px 16px #17365b18}
+html[data-theme=winter] .icon,html[data-theme=winter] .text-button,html[data-theme=winter] nav button.active{color:#17365b}
