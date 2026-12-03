@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
-test('похвала только за новый доход строго больше 8000 рублей',async({page})=>{
- await page.goto('/');
+test('похвала только за новый доход строго больше 8000 рублей',async({page},testInfo)=>{
+ await page.goto('./');
  const praise=page.getByText('Умничка, горжусь вами!',{exact:true});
  for(const [kind,amount,comment,celebrate] of [
   ['Доход','7999','Меньше порога',false],
@@ -18,7 +18,7 @@ test('похвала только за новый доход строго бол
   if(celebrate){
    await expect(praise).toBeVisible();
    await expect(page.locator('.praise-notice')).toHaveCSS('opacity','1');
-   await page.screenshot({path:'test-results/praise-notice.png'});
+   await page.screenshot({path:testInfo.outputPath('praise-notice.png')});
    await expect(praise).toBeHidden({timeout:10000});
   }else{await expect(page.getByText('Операция сохранена',{exact:true})).toBeVisible();await expect(praise).toHaveCount(0);}
  }

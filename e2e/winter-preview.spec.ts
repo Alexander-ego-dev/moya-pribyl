@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
-test('демонстрация зимнего варианта 2',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('heading',{name:'Обзор',exact:true}).waitFor();
+test('демонстрация зимнего варианта 2',async({page},testInfo)=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('./');await page.getByRole('heading',{name:'Обзор',exact:true}).waitFor();
  await page.evaluate(async()=>{
   const database=await new Promise<IDBDatabase>((resolve,reject)=>{const request=indexedDB.open('moya-pribyl');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
   const transaction=database.transaction(['operations','goals'],'readwrite');const store=transaction.objectStore('operations');const stamp=new Date().toISOString();
@@ -12,11 +12,11 @@ test('демонстрация зимнего варианта 2',async({page})=
  });
  await page.reload();await page.getByLabel('Выбрать месяц',{exact:true}).fill('2026-11');
  await expect(page.getByRole('heading',{name:'Обзор',exact:true})).toBeVisible();
- await page.screenshot({path:'test-results/winter-v2-home.png'});
+ await page.screenshot({path:testInfo.outputPath('winter-v2-home.png')});
  const calendar=page.getByRole('region',{name:'Календарь прибыли'});await calendar.scrollIntoViewIfNeeded();
- await page.setViewportSize({width:390,height:1100});await calendar.scrollIntoViewIfNeeded();await calendar.screenshot({path:'test-results/winter-v2-calendar.png'});await page.setViewportSize({width:390,height:844});
+ await page.setViewportSize({width:390,height:1100});await calendar.scrollIntoViewIfNeeded();await calendar.screenshot({path:testInfo.outputPath('winter-v2-calendar.png')});await page.setViewportSize({width:390,height:844});
  await calendar.getByRole('button',{name:/2026-11-18:/}).click();
- await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('.sheet')).toHaveCSS('opacity','1');await page.screenshot({path:'test-results/winter-v2-day.png'});
+ await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('.sheet')).toHaveCSS('opacity','1');await page.screenshot({path:testInfo.outputPath('winter-v2-day.png')});
  await page.getByRole('dialog').getByRole('button',{name:/Татуировки/}).click();
  await expect(page.getByLabel('Сумма, ₽',{exact:true})).toHaveValue('16000');
 });
