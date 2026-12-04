@@ -27,7 +27,10 @@ test('похвала только за новый доход строго бол
    }else{await expect(page.getByText('Операция сохранена',{exact:true})).toBeVisible();await expect(praise).toHaveCount(0);}
   });
  }
- await page.getByRole('button',{name:/Татуировки.*Большой доход/}).click();
+ const existingIncome=page.getByRole('button',{name:/Татуировки.*Большой доход/});
+ // A real tap must land above the fixed mobile navigation.
+ await existingIncome.evaluate(element=>element.scrollIntoView({block:'center'}));
+ await existingIncome.click();
  await page.getByLabel('Сумма, ₽',{exact:true}).fill('12000');
  await page.getByRole('button',{name:'Сохранить операцию'}).click();
  await expect(page.getByText('Операция сохранена',{exact:true})).toBeVisible();

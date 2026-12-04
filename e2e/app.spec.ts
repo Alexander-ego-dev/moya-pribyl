@@ -58,6 +58,8 @@ test('экспорт, подтверждение импорта и тема',asy
 test('PWA работает после отключения сети',async({page,context})=>{await page.goto('./');await page.getByRole('button',{name:'Аналитика',exact:true}).click();await expect(page.getByRole('heading',{name:'Ритм месяца'})).toBeVisible();await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await expect(page.getByRole('heading',{name:'Обзор',exact:true})).toBeVisible();await context.setOffline(true);await page.reload();await expect(page.getByRole('heading',{name:'Обзор',exact:true})).toBeVisible();await page.getByRole('button',{name:'Аналитика',exact:true}).click();await expect(page.getByRole('heading',{name:'Ритм месяца'})).toBeVisible();});
 
 test('скачанная копия восстанавливается в отдельном профиле и читается офлайн', async ({page, browser, baseURL}) => {
+  // Hosted WebKit reached the verified offline summary at 59 seconds; the final History check needs headroom.
+  test.setTimeout(90_000);
   const overview = (p: typeof page) => p.getByRole('region', {name:'Прибыль и цель месяца'});
   const close = (p: typeof page) => p.getByRole('button', {name:'Закрыть',exact:true}).click();
   const settings = (p: typeof page) => p.getByRole('button', {name:'Настройки',exact:true}).click();
