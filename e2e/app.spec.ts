@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {test,expect} from '@playwright/test';
+import {test,expect,devices} from '@playwright/test';
 test('достижения, сливовая тема и данные после перезагрузки', async ({ page, context }, testInfo) => {
  await page.goto('./');
  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
@@ -89,7 +89,9 @@ test('скачанная копия восстанавливается в отд
   expect(backup.operations).toHaveLength(2);
   expect(backup.goals).toHaveLength(1);
 
-  const other = await browser.newContext({baseURL, timezoneId:'UTC'});
+  const {viewport, userAgent, deviceScaleFactor, isMobile, hasTouch} = devices['iPhone 13'];
+  const other = await browser.newContext({baseURL, timezoneId:'UTC', viewport, userAgent, deviceScaleFactor, isMobile, hasTouch});
+  let offline = false;
   try {
     const restored = await other.newPage();
     await restored.goto('./');
@@ -99,38 +101,51 @@ test('скачанная копия восстанавливается в отд
       name:'test-backup.json',mimeType:'application/json',buffer,
     });
 
-    await settings(restored);
-    await choose(Buffer.from('{"version":1,"operations":[]}'));
-    await expect(restored.getByRole('alert')).toBeVisible();
-    await expect(restored.getByRole('button', {name:'Подтвердить замену данных'})).toHaveCount(0);
-    await close(restored);
-    await expect(overview(restored).getByRole('heading', {name:'500 ₽'})).toBeVisible();
+    await test.step('Отклонить повреждённую копию', async () => {
+      await settings(restored);
+      await choose(Buffer.from('{"version":1,"operations":[]}'));
+      await expect(restored.getByRole('alert')).toBeVisible();
+      await expect(restored.getByRole('button', {name:'Подтвердить замену данных'})).toHaveCount(0);
+      await close(restored);
+      await expect(overview(restored).getByRole('heading', {name:'500 ₽'})).toBeVisible();
 
-    await settings(restored);
-    await choose(bytes);
-    await expect(restored.getByText('Все текущие данные будут заменены.')).toBeVisible();
-    await restored.getByRole('button', {name:'Отмена',exact:true}).click();
-    await close(restored);
-    await expect(overview(restored).getByRole('heading', {name:'500 ₽'})).toBeVisible();
+    });
+    await test.step('Отменить замену существующих данных', async () => {
+      await settings(restored);
+      await choose(bytes);
+      await expect(restored.getByText('Все текущие данные будут заменены.')).toBeVisible();
+      await restored.getByRole('button', {name:'Отмена',exact:true}).click();
+      await close(restored);
+      await expect(overview(restored).getByRole('heading', {name:'500 ₽'})).toBeVisible();
 
-    await settings(restored);
-    await choose(bytes);
-    await restored.getByRole('button', {name:'Подтвердить замену данных'}).click();
-    await expect(overview(restored).getByRole('heading', {name:'8 000 ₽'})).toBeVisible();
-    await expect(restored.getByRole('progressbar')).toHaveAttribute('aria-valuenow','50');
-    await expect.poll(() => restored.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state)).toBe('activated');
-    await restored.reload();
-    await expect.poll(() => restored.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-    await other.setOffline(true);
-    await restored.reload();
-    await expect(overview(restored).getByRole('heading', {name:'8 000 ₽'})).toBeVisible();
-    await expect(restored.getByRole('progressbar')).toHaveAttribute('aria-valuenow','50');
-    await restored.getByRole('button', {name:'История',exact:true}).click();
-    await expect(restored.locator('.history-row')).toBeVisible();
-    await restored.locator('.history-row').click();
-    await expect(restored.getByRole('button', {name:/Татуировки/})).toBeVisible();
-    await expect(restored.getByRole('button', {name:/Материалы/})).toBeVisible();
+    });
+    await test.step('Восстановить скачанный файл', async () => {
+      await settings(restored);
+      await choose(bytes);
+      await restored.getByRole('button', {name:'Подтвердить замену данных'}).click();
+      await expect(overview(restored).getByRole('heading', {name:'8 000 ₽'})).toBeVisible();
+      await expect(restored.getByRole('progressbar')).toHaveAttribute('aria-valuenow','50');
+    });
+    await test.step('Прочитать восстановленные данные без сети', async () => {
+      await expect.poll(() => restored.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state)).toBe('activated');
+      await restored.reload();
+      await expect.poll(() => restored.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+      await other.setOffline(true);
+      offline = true;
+      await restored.reload();
+      await expect(overview(restored).getByRole('heading', {name:'8 000 ₽'})).toBeVisible();
+      await expect(restored.getByRole('progressbar')).toHaveAttribute('aria-valuenow','50');
+      await restored.getByRole('button', {name:'История',exact:true}).click();
+      await expect(restored.locator('.history-row')).toBeVisible();
+      await restored.locator('.history-row').click();
+      await expect(restored.getByRole('button', {name:/Татуировки/})).toBeVisible();
+      await expect(restored.getByRole('button', {name:/Материалы/})).toBeVisible();
+    });
   } finally {
-    await other.close();
+    try {
+      if (offline) await other.setOffline(false);
+    } finally {
+      await other.close();
+    }
   }
 });
