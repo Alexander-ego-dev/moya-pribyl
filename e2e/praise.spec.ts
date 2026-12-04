@@ -1,5 +1,8 @@
 import {test,expect} from '@playwright/test';
 
+// Test the notice, threshold and dismissal without depending on headless animation frames.
+test.use({reducedMotion:'reduce'});
+
 test('похвала только за новый доход строго больше 8000 рублей',async({page},testInfo)=>{
  await page.goto('./');
  const praise=page.getByText('Умничка, горжусь вами!',{exact:true});
