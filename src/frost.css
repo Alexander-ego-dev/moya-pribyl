@@ -117,3 +117,7 @@ html[data-theme=frost] .praise-notice {color:#ebf9ff;background:#183754;border-c
 @media(prefers-reduced-motion:reduce) {
  html[data-theme=frost] *,html[data-theme=frost] *::before,html[data-theme=frost] *::after {animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important;}
 }
+/* Each glass surface owns its horizontal inset; controls stay away from the edge. */
+html[data-theme=frost] main>section:not(.overview-card) {padding:17px 16px;}
+html[data-theme=frost] nav button {border-radius:13px;}
+html[data-theme=frost] .offline {font-size:11px;letter-spacing:.035em;}
