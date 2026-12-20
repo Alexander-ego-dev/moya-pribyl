@@ -22,7 +22,11 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await page.getByRole('combobox',{name:'Тема',exact:true}).selectOption('frost');
  await button('Закрыть').click();
  await expect(page.locator('html')).toHaveAttribute('data-theme','frost');
- await expect(page.locator('.brand')).toHaveText('FROST LUXE');
+ await expect(page.locator('.brand')).toHaveText('МОЯ ПРИБЫЛЬ');
+ await expect(page.locator('header')).not.toContainText('FROST LUXE');
+ const heroArt=()=>page.locator('.hero').evaluate(el=>getComputedStyle(el,'::after').backgroundImage);
+ expect(await heroArt()).toContain('frost-tree');
+ await expect(page.locator('.frost-ring')).toHaveCount(0);
  await expect(page.getByRole('heading',{name:'48 500 ₽',exact:true})).toBeVisible();
  for(const w of [320,390]){
   await page.setViewportSize({width:w,height:820});
@@ -45,10 +49,19 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await page.reload();
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const treeUrl=(await heroArt()).match(/url\("(.*)"\)/)?.[1];
+ expect(treeUrl).toBeTruthy();
+ const treeResponse=await page.evaluate(async url=>{
+  const response=await fetch(url!);
+  return [response.status,(await response.blob()).size];
+ },treeUrl);
+ expect(treeResponse[0]).toBe(200);
+ expect(treeResponse[1]).toBeGreaterThan(0);
  await context.setOffline(true);
  await page.reload();
  await expect(page.locator('html')).toHaveAttribute('data-theme','frost');
  await expect(page.getByRole('heading',{name:'48 500 ₽',exact:true})).toBeVisible();
+ expect(await page.evaluate(async url=>(await fetch(url!)).ok,treeUrl)).toBe(true);
  await button('Аналитика').click();
  await expect(ice).toBeVisible();
  await button('Настройки').click();
