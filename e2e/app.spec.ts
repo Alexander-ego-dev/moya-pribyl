@@ -50,7 +50,7 @@ test('операции, цель, редактирование, удаление
  await page.getByRole('button',{name:'Расход',exact:true}).click();await page.getByLabel('Сумма, ₽',{exact:true}).fill('2000,25');await page.getByRole('combobox',{name:'Категория',exact:true}).selectOption({label:'Материалы'});await page.getByRole('button',{name:'Сохранить операцию'}).click();await expect(page.getByRole('heading',{name:'10 000,25 ₽'})).toBeVisible();
  await page.getByRole('button',{name:'Изменить цель месяца'}).click();await page.getByLabel('Сумма, ₽',{exact:true}).fill('20000');await page.getByRole('button',{name:'Сохранить цель'}).click();expect(Number(await page.getByRole('progressbar').getAttribute('aria-valuenow'))).toBeCloseTo(50.00125);
  await page.reload();await expect(page.getByRole('heading',{name:'10 000,25 ₽'})).toBeVisible();await page.screenshot({path:testInfo.outputPath('home-mobile.png'),fullPage:true});
- await page.getByRole('button',{name:'История',exact:true}).click();await expect(page.getByRole('heading',{name:'История',exact:true})).toBeVisible();await page.locator('.history-row').click();await page.getByRole('button',{name:/Татуировки/}).click();await page.getByLabel('Сумма, ₽',{exact:true}).fill('15000');await page.getByRole('button',{name:'Сохранить операцию'}).click();
+ await page.getByRole('button',{name:'История',exact:true}).click();await expect(page.getByRole('heading',{name:'История',exact:true})).toBeVisible();await page.locator('.history-row').click();await page.getByRole('button',{name:/^Татуировки/}).click();await page.getByLabel('Сумма, ₽',{exact:true}).fill('15000');await page.getByRole('button',{name:'Сохранить операцию'}).click();
  await page.getByRole('button',{name:'Главная',exact:true}).click();await expect(page.getByRole('heading',{name:'12 999,75 ₽'})).toBeVisible();await page.getByRole('button',{name:/Материалы/}).click();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Удалить операцию'}).click();await expect(page.getByRole('heading',{name:'15 000 ₽'})).toBeVisible();
  await page.getByRole('button',{name:'Аналитика',exact:true}).click();await expect(page.getByRole('heading',{name:'Ритм месяца'})).toBeVisible();await expect(page.locator('body')).toHaveJSProperty('scrollWidth',390);
 });
@@ -140,8 +140,8 @@ test('скачанная копия восстанавливается в отд
       await restored.getByRole('button', {name:'История',exact:true}).click();
       await expect(restored.locator('.history-row')).toBeVisible();
       await restored.locator('.history-row').click();
-      await expect(restored.getByRole('button', {name:/Татуировки/})).toBeVisible();
-      await expect(restored.getByRole('button', {name:/Материалы/})).toBeVisible();
+      await expect(restored.getByRole('button', {name:/^Татуировки/})).toBeVisible();
+      await expect(restored.getByRole('button', {name:/^Материалы/})).toBeVisible();
     });
   } finally {
     try {
