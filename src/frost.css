@@ -1,0 +1,133 @@
+/* Sapphire Display is the app's local Latin/Cyrillic subset of Playfair Display Italic; see the OFL notice. */
+@font-face {
+ font-family:SapphireDisplay;
+ src:url('./frost-sapphire-display.woff') format('woff');
+ font-style:italic;
+ font-weight:400 900;
+ font-display:swap;
+}
+@font-face {
+ font-family: FrostDisplay;
+ src: url('./frost-display.woff') format('woff');
+ font-style: normal;
+ font-weight: 400;
+ font-display: swap;
+}
+html[data-theme=frost] {
+ --bg:#041433;
+ --surface:#0a2454;
+ --text:#f0f6ff;
+ --muted:#b7c8e3;
+ --line:#426db6;
+ --accent:#add6ff;
+ --on-accent:#07142a;
+ --frost-border:#426db6;
+ --frost-card:linear-gradient(155deg,#173872,#0a2454 72%,#041433);
+ color-scheme:dark;
+ background:
+   radial-gradient(ellipse at 68% 0%,#0b2863 0%,transparent 42rem),
+   linear-gradient(160deg,#0b2863,#041433 61%,#0b2863);
+}
+html[data-theme=frost] .app { --frost-display:FrostDisplay,Georgia,serif; }
+html[data-theme=frost] header { position:relative; isolation:isolate; border-bottom:1px solid #547bb9; padding-bottom:18px; margin-bottom:18px; }
+html[data-theme=frost] .brand {color:#f5f8ff;font:italic 570 clamp(20px,7vw,34px)/1.12 SapphireDisplay,Georgia,serif;letter-spacing:.015em;}
+html[data-theme=frost] .brand span {color:inherit;}
+html[data-theme=frost] .tagline {color:#b9c9e6; font-size:9px; font-weight:600; letter-spacing:.20em; margin-top:7px;}
+html[data-theme=frost] header .icon,
+html[data-theme=frost] .month-nav { background:#0a2454; color:#e4efff; border-color:#426db6; }
+html[data-theme=frost] .sheet-header h2,
+html[data-theme=frost] .story-profit { font-family:var(--frost-display); font-weight:400; letter-spacing:-.02em; }
+html[data-theme=frost] :is(.overview-heading h1,.hero .amount) {font-family:SapphireDisplay,Georgia,serif;font-style:italic;font-weight:570;letter-spacing:.015em;}
+html[data-theme=frost] .overview-heading h1 {font-size:clamp(28px,9vw,54px);}
+html[data-theme=frost] .hero .amount {font-size:clamp(26px,8.5vw,55px);overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums;}
+html[data-theme=frost] .hero .amount[data-frost-long=true] {font-size:clamp(21px,6.6vw,41px);}
+html[data-theme=frost] section {background:var(--frost-card);border:1px solid var(--frost-border);border-radius:20px;box-shadow:0 12px 30px #03081665,inset 0 1px #e6f4ff20;}
+html[data-theme=frost] .overview-card {position:relative;isolation:isolate;overflow:hidden;padding:0;display:grid;grid-template-columns: minmax(0,1.4fr) minmax(14rem,1fr);}
+html[data-theme=frost] .hero {min-width:0; position:relative; isolation:isolate; overflow:hidden; padding:24px 23px 15px; background:radial-gradient(ellipse at 83% 18%,#174a9eb5,transparent 58%),linear-gradient(126deg,#0a2458,#113d89);}
+html[data-theme=frost] .hero .split>div::after,
+html[data-theme=frost] .goal::after {
+ content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
+ background:url('./frost-materials.webp') no-repeat 0 0/300% 200%;
+ mix-blend-mode:screen; mask-image:radial-gradient(ellipse 52% 53% at center,#000 38%,#000b 57%,transparent 100%);
+}
+html[data-theme=frost] .hero::after {content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:clamp(84px,25vw,148px);height:137px;right:9px;top:3px;
+ background:url('./frost-tree.webp') no-repeat center/contain;
+ filter:drop-shadow(0 4px 11px #142a51) drop-shadow(0 0 10px #8bc7ff55);}
+html[data-theme=frost] .hero>.eyebrow,
+html[data-theme=frost] .hero>.amount,
+html[data-theme=frost] .hero>.month-change {position:relative;max-width:calc(100% - clamp(72px,21vw,123px));}
+html[data-theme=frost] .hero .eyebrow,
+html[data-theme=frost] .eyebrow {color:#cce0f9;}
+html[data-theme=frost] .hero .split {gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+html[data-theme=frost] .hero .split>div {
+ min-width:0; position:relative; isolation:isolate; overflow:hidden;
+ background:linear-gradient(142deg,#173872,#0a2454);
+ border:1px solid #426db6; border-radius:12px; min-height:74px;padding:10px 12px;
+}
+html[data-theme=frost] .hero .split>div::after {width:75px; right:-8px;bottom:-14px;background-position:50% 0;opacity:.69;}
+html[data-theme=frost] .hero .split>div:nth-child(2)::after {background-position:100% 0;}
+html[data-theme=frost] .hero .split>div :is(small,strong) {position:relative;overflow-wrap:anywhere;text-shadow:0 1px 5px #030c1d,0 1px 9px #0f1d34;}
+html[data-theme=frost] .hero .split>div strong {font-variant-numeric:tabular-nums;}
+html[data-theme=frost] .goal {position:relative;isolation:isolate;overflow:hidden;min-width:0; align-self:stretch;border:0;border-left:1px solid #4b648c;border-radius:0;padding:16px 21px;background:linear-gradient(151deg,#173872,#0a2454 76%);}
+html[data-theme=frost] .goal::after {width:132px;right:-15px;bottom:-15px;background-position:100% 100%;opacity:.61;}
+html[data-theme=frost] .goal>* {position:relative;}
+html[data-theme=frost] .goal .row {gap:9px;}
+html[data-theme=frost] .goal-amount {overflow-wrap:anywhere;}
+html[data-theme=frost] .track {background:#0b1528;border:1px solid #587399;}
+html[data-theme=frost] .track i {background:linear-gradient(90deg,#174a9e,#a1befd 58%,#e0f2ff);}
+html[data-theme=frost] .primary,
+html[data-theme=frost] .notification button {background:linear-gradient(126deg,#e1f3ff,#9db9e4);color:#0a1a33;border:1px solid #cae5ff;box-shadow:inset 0 1px #f4fbff;}
+html[data-theme=frost] .secondary {background:linear-gradient(142deg,#173872,#0a2454);border:1px solid #426db6;color:#edf5ff;}
+html[data-theme=frost] .actions button {min-height:44px;border-radius:999px;}
+html[data-theme=frost] .today {background:#0a2454;border-color:#426db6;}
+html[data-theme=frost] .profit-calendar,
+html[data-theme=frost] .month-story {background:var(--frost-card);}
+html[data-theme=frost] .calendar-day {background:#162742;border:1px solid #395579;color:#e5efff;}
+html[data-theme=frost] .calendar-day.positive {background:#214777;border-color:#789ac4;color:#f2faff;}
+html[data-theme=frost] .calendar-day.negative {background:#372b50;border-color:#7c6d9b;color:#f7d8f6;}
+html[data-theme=frost] .calendar-legend span:nth-child(1) {color:#c8e3ff;}
+html[data-theme=frost] .calendar-legend span:nth-child(2) {color:#f1cafa;}
+html[data-theme=frost] .calendar-day small {color:inherit;}
+html[data-theme=frost] nav,
+html[data-theme=frost] dialog {background:#0a2454;color:#edf6ff;border-color:#426db6;}
+html[data-theme=frost] nav button.active {background:#16417b;color:#edf7ff;}
+html[data-theme=frost] :is(button,input,select,textarea,summary):focus-visible {outline:2px solid #c9eeff; outline-offset:3px;}
+html[data-theme=frost] dialog::backdrop {background:#050a16b5;backdrop-filter:blur(7px);}
+html[data-theme=frost] .praise-notice {color:#ebf9ff;background:#183754;border-color:#6494c5;}
+.frost-chart {overflow:hidden;}
+.frost-chart-selection {display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:13px 0 5px;color:#e0edff;}
+.frost-chart-selection strong {color:#c4d6ef;font-size:.81rem;font-weight:600;}
+.frost-chart-selection span {font-family:FrostDisplay,Georgia,serif;overflow-wrap:anywhere;font-size:clamp(17px,5vw,25px);}
+.frost-ice-grid {display:grid;gap:0; margin-top:6px;max-width:610px;margin-inline:auto;}
+.frost-ice-button {display:grid;grid-template-rows:clamp(105px,37vw,177px) 25px;align-items:center;text-align:center;padding:0;background:transparent;color:#bfd0e9;border:0;border-radius:9px;min-width:0;font-size:.7rem;}
+.frost-ice-button[aria-pressed=true] {background:linear-gradient(180deg,#2e558722,#2e558766);color:#fff;}
+.frost-ice-button svg {height:100%;width:100%;display:block;}
+.frost-ice-button span {text-transform:uppercase;letter-spacing:.04em;}
+.frost-chart-caption {font-size:.77rem;line-height:1.55;margin-bottom:0;}
+.frost-ring {margin:20px auto 16px; max-width:540px;}
+.frost-ring-graphic {position:relative;max-width:245px;margin:0 auto;aspect-ratio:1;}
+.frost-ring-graphic svg {width:100%;height:auto;display:block;}
+.frost-ring-value {position:absolute;inset:30% 26%; display:grid;place-content:center;text-align:center;padding:2px;overflow-wrap:anywhere;pointer-events:none;}
+.frost-ring-value strong {font:400 clamp(12px,4.1vw,18px)/1.19 FrostDisplay,Georgia,serif;}
+.frost-ring-value small {font-size:.62rem;color:#c1d0e7;}
+.frost-ring-legend {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;}
+.frost-ring-legend button {display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:42px;padding:7px 8px;border:1px solid #49658b;border-radius:10px;background:#142b52;color:#dbe9fc;font-size:.71rem;text-align:left;}
+.frost-ring-legend button[aria-pressed=true] {border-color:#cee7ff;background:#2352a1;color:#fff;}
+.frost-ring-legend span {overflow-wrap:anywhere;}
+.frost-ring-legend i {width:7px;height:7px;border-radius:50%;}
+@media (max-width:630px) {
+ html[data-theme=frost] .overview-card {grid-template-columns:minmax(0,1fr);}
+ html[data-theme=frost] .goal {border:0;border-top:1px solid #496389;padding:13px 18px;}
+ html[data-theme=frost] .hero {padding:19px 16px 13px;}
+}
+@media (max-width:360px) {
+ html[data-theme=frost] .hero::after {right:4px;height:120px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-theme=frost] *,html[data-theme=frost] *::before,html[data-theme=frost] *::after {animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important;}
+}
+/* Each glass surface owns its horizontal inset; controls stay away from the edge. */
+html[data-theme=frost] main>section:not(.overview-card) {padding:17px 16px;}
+html[data-theme=frost] nav button {border-radius:13px;}
+html[data-theme=frost] .offline {font-size:11px;letter-spacing:.035em;}
