@@ -1,3 +1,11 @@
+/* Sapphire Display is the app's local Latin/Cyrillic subset of Playfair Display Italic; see the OFL notice. */
+@font-face {
+ font-family:SapphireDisplay;
+ src:url('./frost-sapphire-display.woff') format('woff');
+ font-style:italic;
+ font-weight:400 900;
+ font-display:swap;
+}
 @font-face {
  font-family: FrostDisplay;
  src: url('./frost-display.woff') format('woff');
@@ -6,36 +14,36 @@
  font-display: swap;
 }
 html[data-theme=frost] {
- --bg:#071431;
- --surface:#101f45;
+ --bg:#041433;
+ --surface:#0a2454;
  --text:#f0f6ff;
  --muted:#b7c8e3;
- --line:#32568e;
+ --line:#426db6;
  --accent:#add6ff;
  --on-accent:#07142a;
- --frost-border:#486ca6;
- --frost-card:linear-gradient(154deg,#1c3970 0%,#142b54 48%,#101e3c 100%);
+ --frost-border:#426db6;
+ --frost-card:linear-gradient(155deg,#173872,#0a2454 72%,#041433);
  color-scheme:dark;
  background:
-   radial-gradient(ellipse at 68% 0%,#17459d 0%,transparent 42rem),
-   linear-gradient(160deg,#101f4a,#07112a 46%,#0a1c42);
+   radial-gradient(ellipse at 68% 0%,#0b2863 0%,transparent 42rem),
+   linear-gradient(160deg,#0b2863,#041433 61%,#0b2863);
 }
 html[data-theme=frost] .app { --frost-display:FrostDisplay,Georgia,serif; }
 html[data-theme=frost] header { position:relative; isolation:isolate; border-bottom:1px solid #547bb9; padding-bottom:18px; margin-bottom:18px; }
-html[data-theme=frost] .brand {color:#f5f8ff; font:400 clamp(22px,6.6vw,36px)/1.12 var(--frost-display); letter-spacing:.075em;}
+html[data-theme=frost] .brand {color:#f5f8ff;font:italic 570 clamp(20px,7vw,34px)/1.12 SapphireDisplay,Georgia,serif;letter-spacing:.015em;}
 html[data-theme=frost] .brand span {color:inherit;}
 html[data-theme=frost] .tagline {color:#b9c9e6; font-size:9px; font-weight:600; letter-spacing:.20em; margin-top:7px;}
 html[data-theme=frost] header .icon,
-html[data-theme=frost] .month-nav { background:#142d5c; color:#e4efff; border-color:#416fb5; }
-html[data-theme=frost] .overview-heading h1,
+html[data-theme=frost] .month-nav { background:#0a2454; color:#e4efff; border-color:#426db6; }
 html[data-theme=frost] .sheet-header h2,
-html[data-theme=frost] .amount,
 html[data-theme=frost] .story-profit { font-family:var(--frost-display); font-weight:400; letter-spacing:-.02em; }
-html[data-theme=frost] .amount {font-size:clamp(28px,8.2vw,56px); overflow-wrap:anywhere; font-variant-numeric:lining-nums tabular-nums;}
-html[data-theme=frost] .amount[data-frost-long=true] {font-size:clamp(24px,6.8vw,40px);}
+html[data-theme=frost] :is(.overview-heading h1,.hero .amount) {font-family:SapphireDisplay,Georgia,serif;font-style:italic;font-weight:570;letter-spacing:.015em;}
+html[data-theme=frost] .overview-heading h1 {font-size:clamp(28px,9vw,54px);}
+html[data-theme=frost] .hero .amount {font-size:clamp(26px,8.5vw,55px);overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums;}
+html[data-theme=frost] .hero .amount[data-frost-long=true] {font-size:clamp(21px,6.6vw,41px);}
 html[data-theme=frost] section {background:var(--frost-card);border:1px solid var(--frost-border);border-radius:20px;box-shadow:0 12px 30px #03081665,inset 0 1px #e6f4ff20;}
 html[data-theme=frost] .overview-card {position:relative;isolation:isolate;overflow:hidden;padding:0;display:grid;grid-template-columns: minmax(0,1.4fr) minmax(14rem,1fr);}
-html[data-theme=frost] .hero {min-width:0; position:relative; isolation:isolate; overflow:hidden; padding:24px 23px 15px; background:radial-gradient(ellipse at 83% 12%,#2866d1bc,transparent 58%),linear-gradient(126deg,#11254f,#142f66 67%,#204c91);}
+html[data-theme=frost] .hero {min-width:0; position:relative; isolation:isolate; overflow:hidden; padding:24px 23px 15px; background:radial-gradient(ellipse at 83% 18%,#174a9eb5,transparent 58%),linear-gradient(126deg,#0a2458,#113d89);}
 html[data-theme=frost] .hero .split>div::after,
 html[data-theme=frost] .goal::after {
  content:""; position:absolute; z-index:-1; pointer-events:none; aspect-ratio:1;
@@ -54,25 +62,25 @@ html[data-theme=frost] .eyebrow {color:#cce0f9;}
 html[data-theme=frost] .hero .split {gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
 html[data-theme=frost] .hero .split>div {
  min-width:0; position:relative; isolation:isolate; overflow:hidden;
- background:linear-gradient(135deg,#1a3972,#102044);
- border:1px solid #5473a1; border-radius:12px; min-height:74px;padding:10px 12px;
+ background:linear-gradient(142deg,#173872,#0a2454);
+ border:1px solid #426db6; border-radius:12px; min-height:74px;padding:10px 12px;
 }
 html[data-theme=frost] .hero .split>div::after {width:75px; right:-8px;bottom:-14px;background-position:50% 0;opacity:.69;}
 html[data-theme=frost] .hero .split>div:nth-child(2)::after {background-position:100% 0;}
 html[data-theme=frost] .hero .split>div :is(small,strong) {position:relative;overflow-wrap:anywhere;text-shadow:0 1px 5px #030c1d,0 1px 9px #0f1d34;}
 html[data-theme=frost] .hero .split>div strong {font-variant-numeric:tabular-nums;}
-html[data-theme=frost] .goal {position:relative;isolation:isolate;overflow:hidden;min-width:0; align-self:stretch;border:0;border-left:1px solid #4b648c;border-radius:0;padding:16px 21px;background:linear-gradient(151deg,#244580,#14274b 72%);}
+html[data-theme=frost] .goal {position:relative;isolation:isolate;overflow:hidden;min-width:0; align-self:stretch;border:0;border-left:1px solid #4b648c;border-radius:0;padding:16px 21px;background:linear-gradient(151deg,#173872,#0a2454 76%);}
 html[data-theme=frost] .goal::after {width:132px;right:-15px;bottom:-15px;background-position:100% 100%;opacity:.61;}
 html[data-theme=frost] .goal>* {position:relative;}
 html[data-theme=frost] .goal .row {gap:9px;}
 html[data-theme=frost] .goal-amount {overflow-wrap:anywhere;}
 html[data-theme=frost] .track {background:#0b1528;border:1px solid #587399;}
-html[data-theme=frost] .track i {background:linear-gradient(90deg,#4b7df0,#d1ecff);}
+html[data-theme=frost] .track i {background:linear-gradient(90deg,#174a9e,#a1befd 58%,#e0f2ff);}
 html[data-theme=frost] .primary,
 html[data-theme=frost] .notification button {background:linear-gradient(126deg,#e1f3ff,#9db9e4);color:#0a1a33;border:1px solid #cae5ff;box-shadow:inset 0 1px #f4fbff;}
-html[data-theme=frost] .secondary {background:linear-gradient(130deg,#24467e,#192e55);border:1px solid #6a8cc5;color:#edf5ff;}
+html[data-theme=frost] .secondary {background:linear-gradient(142deg,#173872,#0a2454);border:1px solid #426db6;color:#edf5ff;}
 html[data-theme=frost] .actions button {min-height:44px;border-radius:999px;}
-html[data-theme=frost] .today {background:#162c54;}
+html[data-theme=frost] .today {background:#0a2454;border-color:#426db6;}
 html[data-theme=frost] .profit-calendar,
 html[data-theme=frost] .month-story {background:var(--frost-card);}
 html[data-theme=frost] .calendar-day {background:#162742;border:1px solid #395579;color:#e5efff;}
@@ -82,8 +90,8 @@ html[data-theme=frost] .calendar-legend span:nth-child(1) {color:#c8e3ff;}
 html[data-theme=frost] .calendar-legend span:nth-child(2) {color:#f1cafa;}
 html[data-theme=frost] .calendar-day small {color:inherit;}
 html[data-theme=frost] nav,
-html[data-theme=frost] dialog {background:#101f45;color:#edf6ff;border-color:#49617f;}
-html[data-theme=frost] nav button.active {background:#244c96;color:#edf7ff;}
+html[data-theme=frost] dialog {background:#0a2454;color:#edf6ff;border-color:#426db6;}
+html[data-theme=frost] nav button.active {background:#16417b;color:#edf7ff;}
 html[data-theme=frost] :is(button,input,select,textarea,summary):focus-visible {outline:2px solid #c9eeff; outline-offset:3px;}
 html[data-theme=frost] dialog::backdrop {background:#050a16b5;backdrop-filter:blur(7px);}
 html[data-theme=frost] .praise-notice {color:#ebf9ff;background:#183754;border-color:#6494c5;}

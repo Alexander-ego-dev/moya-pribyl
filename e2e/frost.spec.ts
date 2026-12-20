@@ -24,6 +24,11 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await expect(page.locator('html')).toHaveAttribute('data-theme','frost');
  await expect(page.locator('.brand')).toHaveText('МОЯ ПРИБЫЛЬ');
  await expect(page.locator('header')).not.toContainText('FROST LUXE');
+ const sapphireFontLoaded=()=>page.evaluate(async()=>{
+  await document.fonts.ready;
+  return Array.from(document.fonts).some(font=>font.family==='SapphireDisplay'&&font.status==='loaded');
+ });
+ await expect.poll(sapphireFontLoaded).toBe(true);
  const heroArt=()=>page.locator('.hero').evaluate(el=>getComputedStyle(el,'::after').backgroundImage);
  expect(await heroArt()).toContain('frost-tree');
  await expect(page.locator('.frost-ring')).toHaveCount(0);
@@ -62,11 +67,12 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await expect(page.locator('html')).toHaveAttribute('data-theme','frost');
  await expect(page.getByRole('heading',{name:'48 500 ₽',exact:true})).toBeVisible();
  expect(await page.evaluate(async url=>(await fetch(url!)).ok,treeUrl)).toBe(true);
+ await expect.poll(sapphireFontLoaded).toBe(true);
  await button('Аналитика').click();
  await expect(ice).toBeVisible();
  await button('Настройки').click();
- await page.getByRole('combobox',{name:'Тема',exact:true}).selectOption('holiday');
+ await page.getByRole('combobox',{name:'Тема',exact:true}).selectOption('light');
  await button('Закрыть').click();
- await expect(page.locator('html')).toHaveAttribute('data-theme','holiday');
+ await expect(page.locator('html')).toHaveAttribute('data-theme','light');
  await expect(ice).toHaveCount(0);
 });
