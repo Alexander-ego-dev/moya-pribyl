@@ -36,9 +36,11 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await expect(ice.getByRole('button',{name:/ноябрь 2026: -400/})).toHaveAttribute('aria-pressed','true');
  await expect(ice.locator('.frost-chart-selection')).toContainText('-400');
  const ring=page.locator('.frost-ring');
- await expect(ring.locator('.frost-ring-value')).toContainText('15000');
+ await expect(ring.locator('.frost-ring-value')).toContainText(/23\s500/);
  await page.screenshot({path:testInfo.outputPath('frost-analytics.png'),fullPage:true});
+ await expect(ring.locator('.frost-ring-legend button')).toHaveCount(2);
  await ring.getByRole('button',{name:/Материалы/}).click();
+ await expect(ring.locator('.frost-ring-value')).toContainText(/15\s000/);
  await expect(ring.locator('.frost-ring-value')).toContainText('Материалы');
  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await page.reload();
