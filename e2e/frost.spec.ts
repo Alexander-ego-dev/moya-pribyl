@@ -1,23 +1,40 @@
 import {expect,test} from '@playwright/test';
 
-test('FROST LUXE is opt-in and its charts use only recorded operations',async ({page,context},testInfo)=>{
+test('FROST LUXE is opt-in and its charts use only recorded operations',async ({page,context})=>{
  await page.clock.setFixedTime(new Date('2026-12-20T12:00:00Z'));
  await page.goto('./');
  const button=(name:string)=>page.getByRole('button',{name,exact:true});
- const add=async(type:string,amount:string,date:string,category:string)=>{
-  await button(type).click();
-  const form=page.getByRole('dialog');
-  await form.getByLabel('Сумма, ₽',{exact:true}).fill(amount);
-  await form.getByLabel('Дата',{exact:true}).fill(date);
-  await form.getByRole('combobox',{name:'Категория',exact:true}).selectOption({label:category});
-  await button('Сохранить операцию').click();
-  await expect(form).toHaveCount(0);
- };
  await expect(page.locator('html')).toHaveAttribute('data-theme','winter');
- await add('Доход','72000','2026-12-20','Дизайн');
- await add('Расход','15000','2026-12-20','Материалы');
- await add('Расход','8500','2026-12-20','Аренда');
- await add('Расход','400','2026-11-20','Материалы');
+ await expect(page.getByRole('heading',{name:'Обзор',exact:true})).toBeVisible();
+ // Seed synthetic records in this isolated test profile. The native form
+ // flows are covered in app.spec.ts and repeat-operation.spec.ts.
+ await page.evaluate(async()=>{
+  const database=await new Promise<IDBDatabase>((resolve,reject)=>{
+   const request=indexedDB.open('moya-pribyl');
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+  });
+  const stamp='2026-12-20T12:00:00.000Z';
+  try {
+   await new Promise<void>((resolve,reject)=>{
+    const tx=database.transaction('operations','readwrite');
+    tx.oncomplete=()=>resolve();
+    tx.onabort=()=>reject(tx.error??Error('Fixture transaction aborted'));
+    tx.onerror=()=>reject(tx.error??Error('Fixture transaction failed'));
+    const store=tx.objectStore('operations');
+    const operations=[
+     ['dec-income','2026-12-20','income',7200000,'income-2'],
+     ['dec-materials','2026-12-20','expense',1500000,'expense-0'],
+     ['dec-rent','2026-12-20','expense',850000,'expense-1'],
+     ['nov-expense','2026-11-20','expense',40000,'expense-0'],
+    ] as const;
+    for(const [id,date,type,amountKopecks,categoryId] of operations)
+     store.add({id,date,type,amountKopecks,categoryId,comment:'',createdAt:stamp,updatedAt:stamp});
+   });
+  } finally {database.close();}
+ });
+ await page.reload();
+ await expect(page.getByRole('heading',{name:'48 500 ₽',exact:true})).toBeVisible();
  await button('Настройки').click();
  await page.getByRole('combobox',{name:'Тема',exact:true}).selectOption('frost');
  await button('Закрыть').click();
@@ -37,7 +54,6 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
   await page.setViewportSize({width:w,height:820});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(w);
  }
- await page.screenshot({path:testInfo.outputPath('frost-overview.png')});
  await button('Аналитика').click();
  const ice=page.getByRole('region',{name:'Ice Crystal Chart'});
  await expect(ice.getByRole('button',{name:/декабрь 2026: 48.*500/})).toHaveAttribute('aria-pressed','true');
@@ -46,7 +62,6 @@ test('FROST LUXE is opt-in and its charts use only recorded operations',async ({
  await expect(ice.locator('.frost-chart-selection')).toContainText('-400');
  const ring=page.locator('.frost-ring');
  await expect(ring.locator('.frost-ring-value')).toContainText(/23\s500/);
- await page.screenshot({path:testInfo.outputPath('frost-analytics.png'),fullPage:true});
  await expect(ring.locator('.frost-ring-legend button')).toHaveCount(2);
  await ring.getByRole('button',{name:/Материалы/}).click();
  await expect(ring.locator('.frost-ring-value')).toContainText(/15\s000/);
